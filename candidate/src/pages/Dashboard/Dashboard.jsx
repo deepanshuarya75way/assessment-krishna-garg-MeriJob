@@ -33,7 +33,7 @@ function Dashboard() {
 
         const [applicationsResponse, savedJobsResponse] =
           await Promise.all([
-            fetch(`${import.meta.env.VITE_API_URL}/api/applications`, {
+            fetch(`${import.meta.env.VITE_API_URL}/api/applications/my`, {
               headers,
             }),
             fetch(`${import.meta.env.VITE_API_URL}/api/saved-jobs`, {

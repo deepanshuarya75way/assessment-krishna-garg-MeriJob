@@ -70,6 +70,28 @@ function EmployerJobs() {
     }
   };
 
+  const toggleJobStatus = async (job) => {
+    const newStatus = 
+      job.status === "published" ? "draft" : "published";
+
+    try {
+      await api(`/api/employer/jobs/${job._id}`, {
+        method: "PUT",
+        body: JSON.stringify({ status: newStatus}),
+      });
+      await loadJobs();
+    } catch (err) {
+      console.error("Status update error:", err);
+      setError(err.message || "Unable to update Job Status");
+    }    
+  };
+
+  console.log("JOB STATUS:", jobs.map(job => ({
+    title: job.title,
+    status: job.status
+
+  })));
+
   const filteredJobs = jobs.filter((job) =>
     [job.title, job.location, job.workMode, job.employmentType]
       .filter(Boolean)
@@ -329,6 +351,15 @@ function EmployerJobs() {
                           <Pencil size={15} />
                           Edit
                         </Link>
+
+                        <button
+                          type = "button"
+                          onClick={() => toggleJobStatus(job)}
+                          className="inline-flex items-center justify-center rounded-xl border border-amber-200 bg-white px-4 py-2.5 text-us font-semibold text-amber-700 hover:bg-amber-50 sm:text-sm"
+                        >
+                          {job.status === "published" ? "Unpublish" : "Publish"}
+
+                        </button>
 
                         <button
                           type="button"

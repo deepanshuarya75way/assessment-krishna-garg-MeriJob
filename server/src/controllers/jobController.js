@@ -160,7 +160,6 @@ const getJobById = async (req, res) => {
 
     const job = await Job.findOne({
       _id: id,
-      status: "published",
       source: "merijob",
     }).populate(
       "company",
@@ -217,6 +216,8 @@ const getJobById = async (req, res) => {
         openings: job.openings,
 
         deadline: job.deadline,
+        
+        status: job.status,
 
         verified: job.company?.verified || false,
 
